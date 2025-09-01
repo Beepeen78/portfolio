@@ -1,3 +1,161 @@
 ﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ========= Theme ========= */
+:root{
+  --bg: #0b0b0b;
+  --surface: #121212;
+  --surface-2: #171717;
+  --border: #1f1f1f;
+  --text: #ffffff;
+  --muted: #cfcfcf;
+  --muted-2: #9aa0a6;
+  --primary: #14b8a6;  /* teal */
+  --accent:  #6366f1;  /* indigo */
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+}
+
+html, body, #root { height: 100%; }
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Segoe UI, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========= Top Nav ========= */
+.nav {
+  position: fixed; inset: 0 0 auto 0; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(10,10,10,.55);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+.nav-list { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--primary); }
+
+/* ========= Fullpage Slider ========= */
+.fullpage-slider { height: 100vh; padding-top: 64px; overflow: hidden; }
+.slide { height: calc(100vh - 64px); display: flex; align-items: center; }
+.section { background: var(--bg); }
+
+/* ========= Type ========= */
+.h1 { font-size: clamp(30px, 6vw, 56px); font-weight: 900; letter-spacing: .2px; margin: 0 0 var(--space-2); }
+.h2 { font-size: clamp(22px, 3.5vw, 34px); font-weight: 800; margin: 0 0 var(--space-4); }
+.h3 { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+.h4 { font-size: 16px; font-weight: 700; margin: var(--space-4) 0 var(--space-2); }
+.lead { color: var(--muted); font-size: clamp(14px, 2.5vw, 18px); margin: 0 0 8px; }
+.muted { color: var(--muted); line-height: 1.6; }
+.tiny { color: var(--muted-2); font-size: 12px; }
+.center { text-align: center; }
+.link { color: var(--accent); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* ========= Hero ========= */
+.hero {
+  background: radial-gradient(1200px 600px at 50% -100px, #0f172a 0%, #0b0b0b 60%);
+  text-align: center;
+}
+.hero-skills {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin: var(--space-4) auto var(--space-4);
+  max-width: 1100px;
+}
+.pill.pill--hero { border-color: #273244; background: #0f172a; }
+
+/* ========= Pills / Tags ========= */
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-block;
+}
+
+/* ========= Buttons ========= */
+.btn-row { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 18px; }
+.btn { padding: 12px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; color: var(--text); border: 1px solid transparent; background: var(--surface-2); }
+.btn:hover { filter: brightness(1.05); }
+.btn-primary { background: var(--primary); color: #021310; }
+.btn-ghost { border: 1px solid var(--border); background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-block { flex: 1; text-align: center; }
+
+/* ========= Projects ========= */
+.project-slider { max-width: 1100px; margin: 0 auto; width: 100%; }
+.card {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.card-media {
+  aspect-ratio: 16/10; background: var(--surface-2);
+  cursor: pointer; outline: none;
+}
+.card-media:focus { box-shadow: 0 0 0 3px var(--accent) inset; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.mb { margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+  .card { grid-template-columns: 1fr; }
+  .card-media { aspect-ratio: 16/9; }
+}
+
+/* ========= Experience ========= */
+.xp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.xp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: var(--space-4);
+}
+.xp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; column-gap: 12px; }
+.xp-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.badge { border: 1px solid var(--border); padding: 4px 8px; border-radius: 999px; }
+.xp-bullets { margin: var(--space-2) 0 0; padding-left: 18px; color: var(--muted); }
+.xp-bullets li { margin: 6px 0; }
+
+@media (max-width: 900px){
+  .xp-grid { grid-template-columns: 1fr; }
+}
+
+/* ========= About alignment ========= */
+.about-wrap { margin: 0 auto; }
+
+/* ========= Modal (Preview) ========= */
+.modal { position: fixed; inset: 0; display: grid; place-items: center; z-index: 120; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.65); backdrop-filter: blur(2px); }
+.modal__content {
+  position: relative; background: #0f0f0f; border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px; max-width: 92vw; max-height: 90vh;
+}
+.modal__img { display: block; max-width: 90vw; max-height: 82vh; border-radius: 10px; }
+.modal__close {
+  position: absolute; top: 6px; right: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer;
+}
+
+/* ========= Dots on the right ========= */
+.dots-vertical {
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+  margin: 0; padding: 0; list-style: none; z-index: 60;
+}
+.dots-vertical li { margin: 8px 0; }
+.dots-vertical li button:before { content: ""; } /* hide default */
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #6b7280; }
+.dots-vertical li.slick-active .dot { background: #ffffff; }
